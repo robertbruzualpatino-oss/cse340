@@ -29,7 +29,7 @@ import {
     processNewCategoryForm,
     processEditCategoryForm
 } from './controllers/categories.js';
-import { showUserRegistrationForm, processUserRegistrationForm } from './controllers/users.js';
+import { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout } from './controllers/users.js';
 import { testErrorPage } from './controllers/errors.js';
 
 const router = express.Router();
@@ -52,11 +52,14 @@ router.post('/edit-organization/:id', organizationValidation, processEditOrganiz
 router.post('/edit-project/:id', projectValidation, processEditProjectForm);
 router.post('/edit-category/:id', categoryValidation, processEditCategoryForm);
 router.post('/register', processUserRegistrationForm);
+router.post('/login', processLoginForm);
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 router.get('/register', showUserRegistrationForm);
+router.get('/login', showLoginForm);
+router.get('/logout', processLogout);
 
 router.get('/test-error', testErrorPage);
 
