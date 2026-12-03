@@ -1,7 +1,24 @@
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS roles CASCADE;
 DROP TABLE IF EXISTS project_categories CASCADE;
 DROP TABLE IF EXISTS projects CASCADE;
 DROP TABLE IF EXISTS categories CASCADE;
 DROP TABLE IF EXISTS organizations CASCADE;
+
+CREATE TABLE roles (
+	role_id SERIAL PRIMARY KEY,
+	role_name VARCHAR(50) NOT NULL UNIQUE,
+	role_description TEXT
+);
+
+CREATE TABLE users (
+	user_id SERIAL PRIMARY KEY,
+	name VARCHAR(100) NOT NULL,
+	email VARCHAR(100) NOT NULL UNIQUE,
+	password_hash VARCHAR(255) NOT NULL,
+	role_id INTEGER REFERENCES roles(role_id),
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
 CREATE TABLE organizations (
 	organization_id SERIAL PRIMARY KEY,
@@ -31,6 +48,10 @@ CREATE TABLE project_categories (
 	category_id INT NOT NULL REFERENCES categories(category_id) ON DELETE CASCADE,
 	PRIMARY KEY (project_id, category_id)
 );
+
+INSERT INTO roles (role_name, role_description) VALUES
+	('user', 'Standard user with basic access'),
+	('admin', 'Administrator with full system access');
 
 INSERT INTO organizations (name, description, contact_email, logo_filename) VALUES
 ('BrightFuture Builders', 'A nonprofit focused on improving community infrastructure through sustainable construction projects.', 'info@brightfuturebuilders.org', 'brightfuture-logo.png'),
