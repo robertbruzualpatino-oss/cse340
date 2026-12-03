@@ -1,19 +1,33 @@
 <%- include('partials/header') %>
-<main>
-    <h1><%= title %></h1>
+    <main>
+        <h1>
+            <%= title %>
+        </h1>
+        <h2>
+            <%= organizationDetails.name %>
+        </h2>
+        <img src="/images/<%= organizationDetails.logo_filename || 'default-logo.png' %>"
+            alt="<%= organizationDetails.name %> logo">
+        <p>Description: <%= organizationDetails.description %>
+        </p>
+        <p>Contact Email: <%= organizationDetails.contact_email %>
+        </p>
 
-    <h2><%= organizationDetails.name %></h2>
-    <img src="/images/<%= organizationDetails.logo_filename %>" alt="<%= organizationDetails.name %> logo">
+        <% if (user && user.role_name==='admin' ) { %>
+            <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></p>
+            <% } %>
 
-    <p>Description: <%= organizationDetails.description %></p>
-
-    <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></p>
-    
-    <h3>Service Projects</h3>
-    <ul>
-        <% projects.forEach(project => { %>
-            <li><a href="/project/<%= project.project_id %>"><%= project.title %></a></li>
-        <% }) %>
-    </ul>
-</main>
-<%- include('partials/footer') %>
+                <h3>Service Projects</h3>
+                <ul>
+                    <% if (projects && projects.length> 0) { %>
+                        <% projects.forEach(project=> { %>
+                            <li><a href="/project/<%= project.project_id %>">
+                                    <%= project.title %>
+                                </a></li>
+                            <% }) %>
+                                <% } else { %>
+                                    <p>No service projects listed for this organization yet.</p>
+                                    <% } %>
+                </ul>
+    </main>
+    <%- include('partials/footer') %>

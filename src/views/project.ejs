@@ -1,42 +1,55 @@
 <%- include('partials/header') %>
 
-<main class="container">
-    <section class="project-details">
-        <h1><%= project.title %></h1>
+    <main class="container">
+        <section class="project-details">
+            <h1>
+                <%= project.title %>
+            </h1>
 
-        <p class="project-description">
-            <strong>Description:</strong> <%= project.description %>
-        </p>
+            <p class="project-description">
+                <strong>Description:</strong>
+                <%= project.description %>
+            </p>
 
-        <p class="project-location">
-            <strong>Location:</strong> <%= project.location %>
-        </p>
+            <p class="project-location">
+                <strong>Location:</strong>
+                <%= project.location %>
+            </p>
 
-        <p class="project-date">
-            <strong>Date:</strong> <%= project.date %>
-        </p>
+            <p class="project-date">
+                <strong>Date:</strong>
+                <%= project.date %>
+            </p>
 
-        <p class="project-organization">
-            <strong>Organization:</strong>
-            <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
-        </p>
+            <p class="project-organization">
+                <strong>Organization:</strong>
+                <a href="/organization/<%= project.organization_id %>">
+                    <%= project.organization_name %>
+                </a>
+            </p>
 
-        <p class="project-categories">
-            <strong>Categories:</strong>
-            <% if (categories && categories.length > 0) { %>
-                <% categories.forEach(cat => { %>
-                    <a href="/category/<%= cat.category_id %>" class="tag"><%= cat.name %></a>
-                <% }) %>
-            <% } else { %>
-                <span>None</span>
-            <% } %>
-            <a href="/assign-categories/<%= project.project_id %>">Edit Categories</a>
-        </p>
+            <p class="project-categories">
+                <strong>Categories:</strong>
+                <% if (categories && categories.length> 0) { %>
+                    <% categories.forEach(cat=> { %>
+                        <a href="/category/<%= cat.category_id %>" class="tag">
+                            <%= cat.name %>
+                        </a>
+                        <% }) %>
+                            <% } else { %>
+                                <span>None</span>
+                                <% } %>
+                                    <% if (user && user.role_name==='admin' ) { %>
+                                        <a href="/assign-categories/<%= project.project_id %>">Edit Categories</a>
+                                        <% } %>
+            </p>
 
-        <p class="project-actions">
-            <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
-        </p>
-    </section>
-</main>
+            <% if (user && user.role_name==='admin' ) { %>
+                <p class="project-actions">
+                    <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
+                </p>
+                <% } %>
+        </section>
+    </main>
 
-<%- include('partials/footer') %>
+    <%- include('partials/footer') %>
