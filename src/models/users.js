@@ -60,4 +60,20 @@ const createUser = async (name, email, passwordHash) => {
     return result.rows[0].user_id;
 };
 
-export { createUser, authenticateUser };
+const getAllUsers = async () => {
+    try {
+        const query = `
+            SELECT u.user_id, u.name, u.email, r.role_name
+            FROM users u
+            JOIN roles r ON u.role_id = r.role_id
+            ORDER BY u.name ASC, u.user_id ASC
+        `;
+        const result = await db.query(query);
+        return result.rows;
+    } catch (error) {
+        console.error('Error getting users from database:', error);
+        throw error;
+    }
+};
+
+export { createUser, authenticateUser, getAllUsers };

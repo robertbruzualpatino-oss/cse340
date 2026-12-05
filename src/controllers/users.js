@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { createUser, authenticateUser } from '../models/users.js';
+import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -92,7 +92,8 @@ const showDashboard = (req, res) => {
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: (user.role_name || '').toLowerCase()
     });
 };
 
@@ -105,15 +106,32 @@ const requireRole = (role) => {
             return res.redirect('/login');
         }
 
-        if (req.session.user.role_name !== role) {
+        const currentRole = (req.session.user.role_name || '').toLowerCase();
+        if (currentRole !== String(role).toLowerCase()) {
             if (typeof req.flash === 'function') {
                 req.flash('error', 'You do not have permission to access this page.');
             }
-            return res.redirect('/');
+            return res.redirect('/dashboard');
         }
 
         next();
     };
+};
+
+const showUsersPage = async (req, res) => {
+    try {
+        const users = await getAllUsers();
+        res.render('users', {
+            title: 'Registered Users',
+            users
+        });
+    } catch (error) {
+        console.error('Error loading users page:', error);
+        if (typeof req.flash === 'function') {
+            req.flash('error', 'Unable to load registered users.');
+        }
+        res.redirect('/dashboard');
+    }
 };
 
 export {
@@ -124,5 +142,6 @@ export {
     processLogout,
     requireLogin,
     showDashboard,
-    requireRole
+    requireRole,
+    showUsersPage
 };

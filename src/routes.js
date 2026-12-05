@@ -37,7 +37,8 @@ import {
     processLogout,
     requireLogin,
     showDashboard,
-    requireRole
+    requireRole,
+    showUsersPage
 } from './controllers/users.js';
 import { testErrorPage } from './controllers/errors.js';
 
@@ -76,6 +77,8 @@ router.post('/edit-category/:id', requireRole('admin'), categoryValidation, proc
 
 router.get('/assign-categories/:projectId', requireRole('admin'), showAssignCategoriesForm);
 router.post('/assign-categories/:projectId', requireRole('admin'), processAssignCategoriesForm);
+
+router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
 
 router.get('/test-error', testErrorPage);
 
