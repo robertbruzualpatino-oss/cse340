@@ -2,6 +2,7 @@ import { body, validationResult } from "express-validator";
 import { getUpcomingProjects, getProjectsDetails, createProject, updateProject } from "../models/projects.js";
 import { getCategoriesByProjectId } from "../models/categories.js";
 import { getAllOrganizations } from "../models/organizations.js";
+import { addVolunteer, removeVolunteer, isUserVolunteering } from "../models/volunteers.js";
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -41,8 +42,46 @@ const showProjectDetailsPage = async (req, res) => {
     }
 
     const categories = await getCategoriesByProjectId(projectId);
+    const userId = req.session?.user?.user_id || null;
+    const isVolunteering = await isUserVolunteering(userId, projectId);
 
-    res.render('project', { title: project.title, project, categories });
+    res.render('project', {
+        title: project.title,
+        project,
+        categories,
+        isVolunteering
+    });
+};
+
+const volunteerForProject = async (req, res) => {
+    const userId = req.session.user.user_id;
+    const projectId = req.params.id;
+
+    try {
+        await addVolunteer(userId, projectId);
+        req.flash('success', 'You have signed up to volunteer for this project!');
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error('Error volunteering for project:', error);
+        req.flash('error', 'There was an error signing you up as a volunteer.');
+        res.redirect(`/project/${projectId}`);
+    }
+};
+
+const unvolunteerForProject = async (req, res) => {
+    const userId = req.session.user.user_id;
+    const projectId = req.params.id;
+    const redirectTo = req.query.from === 'dashboard' ? '/dashboard' : `/project/${projectId}`;
+
+    try {
+        await removeVolunteer(userId, projectId);
+        req.flash('success', 'You have removed yourself as a volunteer for this project.');
+        res.redirect(redirectTo);
+    } catch (error) {
+        console.error('Error removing volunteer signup:', error);
+        req.flash('error', 'There was an error removing your volunteer signup.');
+        res.redirect(redirectTo);
+    }
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -115,6 +154,8 @@ const processEditProjectForm = async (req, res) => {
 export {
     showProjectsPage,
     showProjectDetailsPage,
+    volunteerForProject,
+    unvolunteerForProject,
     showNewProjectForm,
     processNewProjectForm,
     projectValidation,

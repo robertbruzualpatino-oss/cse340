@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS project_categories CASCADE;
 DROP TABLE IF EXISTS projects CASCADE;
 DROP TABLE IF EXISTS categories CASCADE;
 DROP TABLE IF EXISTS organizations CASCADE;
+DROP TABLE IF EXISTS project_volunteers CASCADE;
 
 CREATE TABLE roles (
 	role_id SERIAL PRIMARY KEY,
@@ -47,6 +48,13 @@ CREATE TABLE project_categories (
 	project_id INT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
 	category_id INT NOT NULL REFERENCES categories(category_id) ON DELETE CASCADE,
 	PRIMARY KEY (project_id, category_id)
+);
+
+CREATE TABLE project_volunteers (
+	user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+	project_id INT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+	volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (user_id, project_id)
 );
 
 INSERT INTO roles (role_name, role_description) VALUES
