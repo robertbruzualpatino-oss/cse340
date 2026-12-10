@@ -12,6 +12,8 @@ import {
 import {
     showProjectsPage,
     showProjectDetailsPage,
+    volunteerForProject,
+    unvolunteerForProject,
     showNewProjectForm,
     projectValidation,
     processNewProjectForm,
@@ -50,6 +52,8 @@ router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
+router.post('/project/:id/volunteer', requireLogin, volunteerForProject);
+router.post('/project/:id/unvolunteer', requireLogin, unvolunteerForProject);
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 router.get('/register', showUserRegistrationForm);
