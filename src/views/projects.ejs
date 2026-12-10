@@ -14,15 +14,18 @@
                 <% if (projects && projects.length> 0) { %>
                     <ul>
                         <% projects.forEach(project=> { %>
-                            <% /* Format the event date cleanly */ const parsedDate=project.date ? new Date(project.date) :
-                                null; const formattedDate=parsedDate && !Number.isNaN(parsedDate.getTime()) ?
-                                parsedDate.toLocaleDateString('en-US', { year: 'numeric' , month: 'long' ,
-                                day: 'numeric' , timeZone: 'UTC' }) : 'Date TBD' ; %>
+                            <% /* Format the event date cleanly */ const parsedDate=project.date ? new
+                                Date(project.date) : null; const formattedDate=parsedDate &&
+                                !Number.isNaN(parsedDate.getTime()) ? parsedDate.toLocaleDateString('en-US', {
+                                year: 'numeric' , month: 'long' , day: 'numeric' , timeZone: 'UTC' }) : 'Date TBD' ; %>
                                 <li>
                                     <strong>
                                         <%= formattedDate %>:
                                     </strong>
-                                    <%= project.title %> (<%= project.organization_name %>)
+                                    <a href="/project/<%= project.project_id %>">
+                                        <%= project.title %>
+                                    </a>
+                                    (<%= project.organization_name %>)
                                 </li>
                                 <% }); %>
                     </ul>
